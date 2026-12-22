@@ -12,6 +12,19 @@ Format mengikuti Pembelajaran Mendalam terintegrasi sintaks TERPADU JSIT dan str
 - Riwayat dokumen dengan tombol Hapus (dipindahkan ke Sampah Drive).
 - Tampilan responsif untuk HP.
 
+## Tampilan
+Tangkapan layar memakai data contoh.
+
+| Beranda (desktop) | Soal & Kisi-kisi |
+|---|---|
+| ![Beranda desktop](docs/img/desktop-beranda.png) | ![Form soal](docs/img/desktop-soal.png) |
+
+| Pengaturan penyimpanan | Beranda (HP) | Riwayat (HP) |
+|---|---|---|
+| ![Pengaturan](docs/img/desktop-pengaturan.png) | ![Beranda HP](docs/img/hp-beranda.png) | ![Riwayat HP](docs/img/hp-riwayat.png) |
+
+Panduan untuk guru: [docs/PANDUAN-GURU.md](docs/PANDUAN-GURU.md).
+
 ## Struktur
 | Berkas | Isi |
 |---|---|
@@ -37,6 +50,9 @@ Setelah mengubah kode, buat versi baru: **Deploy → Manage deployments → Edit
 ## Keamanan
 - Jangan menaruh kunci API di kode atau di repositori ini. Simpan hanya di Script Properties.
 - Kuota Gemini dipakai bersama oleh semua guru.
+
+## Lisensi
+[MIT](LICENSE).
 
 ## Catatan
 Hasil AI adalah draf. Guru perlu memeriksa isi, perhitungan, serta dalil sebelum dipakai.
