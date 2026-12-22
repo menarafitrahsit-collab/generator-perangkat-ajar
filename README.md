@@ -1,0 +1,42 @@
+# Generator Perangkat Ajar
+
+Aplikasi web Google Apps Script + Gemini untuk membuat perangkat ajar bagi semua guru:
+RPP/modul ajar, soal dan kisi-kisi (pilihan ganda, pilihan ganda kompleks, uraian), LKPD, bahan ajar,
+rubrik penilaian, dan media pembelajaran (slide, kuis Google Form, naskah video, dan lainnya).
+Format mengikuti Pembelajaran Mendalam terintegrasi sintaks TERPADU JSIT dan strategi INTROFLEX.
+
+## Fitur
+- Konversi RPP/modul lama (.docx, .pdf, .txt, atau tautan Google Docs) ke format JSIT.
+- Materi acuan opsional dan instruksi khusus untuk AI.
+- Folder penyimpanan Drive terpisah untuk tiap guru, dengan pilihan subfolder per jenis dokumen.
+- Riwayat dokumen dengan tombol Hapus (dipindahkan ke Sampah Drive).
+- Tampilan responsif untuk HP.
+
+## Struktur
+| Berkas | Isi |
+|---|---|
+| `src/Code.gs` | Alur utama, pemanggilan Gemini, pembaca dokumen, pembuat Google Docs |
+| `src/Prompts.gs` | Semua prompt dan format dokumen (ubah di sini untuk menyesuaikan format sekolah) |
+| `src/Media.gs` | Media pembelajaran (Slides, Form, naskah) |
+| `src/Storage.gs` | Folder penyimpanan per pengguna, riwayat, hapus |
+| `src/Index.html` | Antarmuka web |
+| `src/appsscript.example.json` | Contoh manifes (cakupan izin, layanan Drive v3, pengaturan web app) |
+
+## Pemasangan
+1. Buat proyek di [script.google.com](https://script.google.com), lalu salin semua berkas di `src/` (kecuali `appsscript.example.json`).
+2. Di **Project Settings**, centang "Show appsscript.json", lalu samakan isinya dengan `appsscript.example.json`.
+3. Di **Project Settings → Script Properties**, isi:
+   - `GEMINI_API_KEY` (wajib): kunci dari [Google AI Studio](https://aistudio.google.com/).
+   - `NAMA_SEKOLAH` (opsional): nama sekolah bawaan di formulir.
+   - `GEMINI_MODEL` (opsional): mengunci satu model.
+4. **Deploy → New deployment → Web app**. Pilih *Execute as: User accessing the web app*, supaya dokumen masuk ke Drive guru yang memakai, bukan ke Drive pemilik skrip.
+5. Bagikan tautan web app ke guru. Setiap guru akan melihat layar izin Google saat pertama membuka.
+
+Setelah mengubah kode, buat versi baru: **Deploy → Manage deployments → Edit → New version**.
+
+## Keamanan
+- Jangan menaruh kunci API di kode atau di repositori ini. Simpan hanya di Script Properties.
+- Kuota Gemini dipakai bersama oleh semua guru.
+
+## Catatan
+Hasil AI adalah draf. Guru perlu memeriksa isi, perhitungan, serta dalil sebelum dipakai.
