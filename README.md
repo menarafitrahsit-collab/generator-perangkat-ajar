@@ -25,6 +25,15 @@ Tangkapan layar memakai data contoh.
 
 Panduan untuk guru: [docs/PANDUAN-GURU.md](docs/PANDUAN-GURU.md).
 
+## Situs GitHub Pages
+Halaman depan situs ada di `docs/index.html`. Isinya penjelasan fitur, cara pakai, dan tombol **Buka Aplikasi** menuju web app Apps Script.
+
+1. Buka `docs/index.html`, lalu isi `APP_URL` dengan tautan web app Anda (berakhiran `/exec`). `REPO_URL` boleh diisi alamat repo ini.
+2. Di GitHub: **Settings → Pages → Build and deployment → Source: Deploy from a branch**, pilih cabang **main** dan folder **/docs**, lalu **Save**.
+3. Setelah sekitar 1 menit, situs tersedia di `https://NAMA_ANDA.github.io/generator-perangkat-ajar/`.
+
+Aplikasi tetap berjalan di Apps Script. GitHub Pages hanya menjadi halaman depan, karena login Google guru tidak bisa dijalankan dari dalam halaman yang disematkan.
+
 ## Struktur
 | Berkas | Isi |
 |---|---|
@@ -33,6 +42,7 @@ Panduan untuk guru: [docs/PANDUAN-GURU.md](docs/PANDUAN-GURU.md).
 | `src/Media.gs` | Media pembelajaran (Slides, Form, naskah) |
 | `src/Storage.gs` | Folder penyimpanan per pengguna, riwayat, hapus |
 | `src/Index.html` | Antarmuka web |
+| `docs/index.html` | Halaman depan situs GitHub Pages |
 | `src/appsscript.example.json` | Contoh manifes (cakupan izin, layanan Drive v3, pengaturan web app) |
 
 ## Pemasangan
